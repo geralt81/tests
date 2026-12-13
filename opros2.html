@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Опросник психических состояний личности (Г. Айзенк)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 20px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { text-align: center; color: #333; font-size: 22px; margin: 20px 0 8px; }
+  .instruction {
+    background: #fff; border-radius: 12px; padding: 18px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    color: #555; font-size: 15px; line-height: 1.5; margin-bottom: 24px;
+  }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 14px; color: #444; margin-bottom: 4px; }
+  .field input {
+    width: 100%; padding: 10px 12px; border: 1px solid #d0d4da;
+    border-radius: 8px; font-size: 15px;
+  }
+  .gender { display: flex; gap: 12px; }
+  .gender label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 15px; color: #333; margin: 0;
+  }
+  .question {
+    background: #fff; border-radius: 12px; padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 12px;
+  }
+  .question .qtext { font-size: 15px; color: #333; line-height: 1.4; margin-bottom: 12px; }
+  .opts { display: flex; gap: 8px; }
+  .opts button {
+    flex: 1; padding: 9px 0; border: 1px solid #d0d4da; border-radius: 8px;
+    background: #fafafa; font-size: 14px; cursor: pointer; color: #444;
+    transition: background 0.1s, border-color 0.1s;
+  }
+  .opts button:hover { background: #eef3ff; }
+  .opts button.selected {
+    background: #1a73e8; border-color: #1a73e8; color: #fff;
+  }
+  #err {
+    display: none; background: #fdecea; color: #b3261e; border-radius: 8px;
+    padding: 12px 16px; font-size: 14px; margin: 16px 0;
+  }
+  #sendBtn, #saveBtn {
+    display: block; width: 100%; padding: 14px; border: none; border-radius: 10px;
+    font-size: 16px; cursor: pointer; margin-bottom: 12px;
+  }
+  #sendBtn { background: #1a73e8; color: #fff; }
+  #sendBtn:disabled { background: #a8c4f0; cursor: default; }
+  #saveBtn { display: none; background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }
+  .footer { text-align: center; color: #999; font-size: 13px; margin: 20px 0 30px; }
+  #ok {
+    display: none; background: #fff; border-radius: 12px; padding: 26px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; margin-top: 20px;
+  }
+  #ok h2 { font-size: 20px; color: #1a73e8; margin-bottom: 10px; }
+  #ok p { color: #555; font-size: 15px; line-height: 1.5; }
+  #results { margin-top: 18px; text-align: left; }
+  #results .scale {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 4px; border-bottom: 1px solid #eee; font-size: 15px; color: #333;
+  }
+
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Методика Г. Айзенка «Опросник психических состояний личности»</h1>
+
+  <div class="instruction">
+    Тебе предлагается ряд утверждений. Оцени каждое применительно к своей жизни:
+    <b>Да</b> — часто, <b>Не знаю</b> — бывает, но изредка, <b>Нет</b> — совсем не подходит.
+    Отвечай честно — правильных и неправильных ответов нет.
+  </div>
+
+  <form id="form">
+    <div class="field"><label>Фамилия</label><input type="text" id="fam"></div>
+    <div class="field"><label>Имя</label><input type="text" id="name"></div>
+    <div class="field"><label>Класс</label><input type="text" id="klass"></div>
+    <div class="field">
+      <label>Пол</label>
+      <div class="gender">
+        <label><input type="radio" name="gender" value="мальчик"> мальчик</label>
+        <label><input type="radio" name="gender" value="девочка"> девочка</label>
+      </div>
+    </div>
+
+    <div id="questions"></div>
+
+    <div id="err">Ответь на все вопросы и заполни все поля.</div>
+
+    <button type="submit" id="sendBtn">Отправить ответы</button>
+    <button type="button" id="saveBtn">Сохранить ответы в файл</button>
+    <p class="footer" id="footer">Ответы записываются в таблицу ведущего опроса</p>
+  </form>
+
+  <div id="ok">
+    <h2>Спасибо! ✅</h2>
+    <p>Твои ответы сохранены.</p>
+    <div id="results"></div>
+  </div>
+</div>
+
+<script>
+const ENDPOINT_URL = "ВСТАВЬТЕ_АДРЕС_ЗДЕСЬ";
+
+const QUESTIONS = [
+"Часто я не уверен в своих силах.",
+"Нередко мне кажется безысходным положение, из которого можно было бы найти выход.",
+"Я часто оставляю за собой последнее слово.",
+"Мне трудно менять свои привычки.",
+"Я часто из-за пустяков краснею.",
+"Неприятности меня сильно расстраивают, и я падаю духом.",
+"Нередко в разговоре я перебиваю собеседника.",
+"Я с трудом переключаюсь с одного дела на другое.",
+"Я часто просыпаюсь ночью.",
+"При крупных неприятностях я обычно виню только себя.",
+"Меня легко рассердить.",
+"Я очень осторожен по отношению к переменам в моей жизни.",
+"Я легко впадаю в уныние.",
+"Несчастья и неудачи ничему меня не учат.",
+"Мне приходится часто делать замечания другим.",
+"В споре меня трудно переубедить.",
+"Меня волнуют даже воображаемые неприятности.",
+"Я часто отказываюсь от борьбы, считая её бесполезной.",
+"Я хочу быть авторитетом для окружающих.",
+"Нередко у меня не выходят из головы мысли, от которых следовало бы избавиться.",
+"Меня пугают трудности, с которыми мне предстоит встретиться в жизни.",
+"Нередко я чувствую себя беззащитным.",
+"В любом деле я не довольствуюсь малым, а хочу добиться максимального успеха.",
+"Я легко сближаюсь с людьми.",
+"Я часто копаюсь в своих недостатках.",
+"Иногда у меня бывают состояния отчаяния.",
+"Мне трудно сдерживать себя, когда я сержусь.",
+"Я сильно переживаю, если в моей жизни что-то неожиданно меняется.",
+"Меня легко убедить.",
+"Я чувствую растерянность, когда у меня возникают трудности.",
+"Предпочитаю руководить, а не подчиняться.",
+"Нередко я проявляю упрямство.",
+"Меня беспокоит состояние моего здоровья.",
+"В трудные минуты я иногда веду себя по-детски.",
+"У меня резкая, грубоватая жестикуляция.",
+"Я неохотно иду на риск.",
+"Я с трудом переношу время ожидания.",
+"Я думаю, что никогда не смогу исправить свои недостатки.",
+"Я мстителен.",
+"Меня расстраивают даже незначительные нарушения моих планов."
+];
+
+// Ключ методики: номера вопросов (с 1) по шкалам
+const SCALES = {
+  "Тревожность":    [1, 5, 9, 13, 17, 21, 25, 29, 33, 37],
+  "Фрустрация":     [2, 6, 10, 14, 18, 22, 26, 30, 34, 38],
+  "Агрессивность":  [3, 7, 11, 15, 19, 23, 27, 31, 35, 39],
+  "Ригидность":     [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]
+};
+
+const answers = {};
+const qBox = document.getElementById('questions');
+QUESTIONS.forEach((text, i) => {
+  const n = i + 1;
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = '<div class="qtext">' + n + '. ' + text + '</div><div class="opts"></div>';
+  const box = div.querySelector('.opts');
+  [["Да", 2], ["Не знаю", 1], ["Нет", 0]].forEach(([label, val]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      box.querySelectorAll('button').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      answers[n] = val;
+    });
+    box.appendChild(b);
+  });
+  qBox.appendChild(div);
+});
+
+function collect() {
+  const fam = document.getElementById('fam').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const klass = document.getElementById('klass').value.trim();
+  const g = document.querySelector('input[name="gender"]:checked');
+  if (!fam || !name || !klass || !g) return null;
+  if (Object.keys(answers).length < QUESTIONS.length) return null;
+
+  const d = { "Дата": new Date().toLocaleString('ru-RU'),
+              "Фамилия": fam, "Имя": name, "Класс": klass, "Пол": g.value };
+  for (let i = 1; i <= QUESTIONS.length; i++) d["Q" + i] = answers[i];
+
+  const scaleScores = {};
+  for (const [scale, nums] of Object.entries(SCALES)) {
+    scaleScores[scale] = nums.reduce((sum, n) => sum + answers[n], 0);
+  }
+  for (const [scale, val] of Object.entries(scaleScores)) d[scale] = val;
+
+  d._scaleScores = scaleScores;
+  return d;
+}
+
+function interpret(d) {
+  const box = document.getElementById('results');
+  box.innerHTML = '<h2 style="text-align:center;font-size:17px;color:#333">Результаты</h2>';
+  for (const scale of Object.keys(SCALES)) {
+    const row = document.createElement('div');
+    row.className = 'scale';
+    row.innerHTML = '<span>' + scale + '</span><b>' + d[scale] + '</b> из 20';
+    box.appendChild(row);
+  }
+}
+function downloadCSV() {
+  const d = collect();
+  if (!d) return;
+  const { _scaleScores, ...flat } = d;
+  const rows = [Object.keys(flat), Object.values(flat)];
+  const csv = "\uFEFF" + rows.map(r =>
+    r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'opros2_' + Date.now() + '.csv';
+  a.click();
+}
+
+const form = document.getElementById('form');
+const btn = document.getElementById('sendBtn');
+const err = document.getElementById('err');
+const saveBtn = document.getElementById('saveBtn');
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = collect();
+  if (!d) { err.style.display = 'block'; return; }
+  btn.disabled = true; btn.textContent = "Отправляем...";
+  err.style.display = 'none';
+
+  if (!ENDPOINT_URL || ENDPOINT_URL.includes("ВСТАВЬТЕ")) {
+    downloadCSV();
+    form.style.display = 'none';
+    document.getElementById('ok').style.display = 'block';
+   interpret(d);
+    return;
+  }
+
+  try {
+    await fetch(ENDPOINT_URL, { method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(d) });
+    form.style.display = 'none';
+    document.getElementById('ok').style.display = 'block';
+   interpret(d);
+  } catch (ex) {
+    btn.disabled = false; btn.textContent = "Отправить ответы";
+    err.style.display = 'block';
+    saveBtn.style.display = 'block';
+  }
+});
+
+saveBtn.addEventListener('click', downloadCSV);
+</script>
+</body>
+</html>
