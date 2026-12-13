@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опрос</title>
+<style>
+  :root{--accent:#5b7bd5;--bg:#f4f6fb;--card:#fff;--line:#dfe4ef;--text:#2b3245;--muted:#7a839c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);padding:16px 12px 60px}
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;padding:26px 0 6px}
+  h1{font-size:24px}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px;box-shadow:0 2px 10px rgba(40,60,120,.05)}
+  label.field{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+  input[type=text],select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:16px;background:#fff}
+  .gender{display:flex;gap:10px;margin-top:6px}
+  .gender label{flex:1;border:1px solid var(--line);border-radius:9px;padding:11px;text-align:center;font-size:15px;cursor:pointer;background:#fff}
+  .gender input{display:none}
+  .gender input:checked+span{font-weight:700;color:var(--accent)}
+  .q{padding:16px 0;border-top:1px solid var(--line)}
+  .q:first-child{border-top:none}
+  .qnum{color:var(--accent);font-weight:700;margin-right:2px}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  @media(min-width:520px){.opts{grid-template-columns:repeat(4,1fr)}}
+  .opt{border:1px solid var(--line);border-radius:9px;padding:10px 4px;text-align:center;font-size:14px;cursor:pointer;background:#fff;transition:.15s}
+  .opt:hover{border-color:var(--accent)}
+  .opt input{display:none}
+  .opt:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  button{width:100%;margin-top:20px;padding:15px;border:none;border-radius:11px;background:var(--accent);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+  #ok{display:none;text-align:center;padding:40px 16px}
+  #ok h2{margin-bottom:10px}
+  .err{color:#c0392b;font-size:14px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Методика диагностики уровня субъективного ощущения одиночества Д. Рассела и М. Фергюсона</h1><div class="sub">Отвечай честно — правильных и неправильных ответов нет</div></header>
+
+  <form id="f">
+    <div class="card">
+      <label class="field">Фамилия</label>
+      <input type="text" id="surname" required>
+      <label class="field">Имя</label>
+      <input type="text" id="name" required>
+      <label class="field">Класс</label>
+      <input type="text" id="grade" required placeholder="например, 7А">
+      <label class="field">Пол</label>
+      <div class="gender">
+        <label><input type="radio" name="gender" value="мальчик" required><span>мальчик</span></label>
+        <label><input type="radio" name="gender" value="девочка"><span>девочка</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+<div class="q"><div class="qtext"><span class="qnum">1.</span> Я несчастлив, занимаясь столькими вещами в одиночку</div><div class="opts"><label class="opt"><input type="radio" name="q1" value="3" required=required>часто</label><label class="opt"><input type="radio" name="q1" value="2" required=required>иногда</label><label class="opt"><input type="radio" name="q1" value="1" required=required>редко</label><label class="opt"><input type="radio" name="q1" value="0" required=required>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">2.</span> Мне не с кем поговорить</div><div class="opts"><label class="opt"><input type="radio" name="q2" value="3" required=>часто</label><label class="opt"><input type="radio" name="q2" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q2" value="1" required=>редко</label><label class="opt"><input type="radio" name="q2" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">3.</span> Для меня невыносимо быть таким одиноким</div><div class="opts"><label class="opt"><input type="radio" name="q3" value="3" required=>часто</label><label class="opt"><input type="radio" name="q3" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q3" value="1" required=>редко</label><label class="opt"><input type="radio" name="q3" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">4.</span> Мне не хватает общения</div><div class="opts"><label class="opt"><input type="radio" name="q4" value="3" required=>часто</label><label class="opt"><input type="radio" name="q4" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q4" value="1" required=>редко</label><label class="opt"><input type="radio" name="q4" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">5.</span> Я чувствую, будто никто не понимает меня</div><div class="opts"><label class="opt"><input type="radio" name="q5" value="3" required=>часто</label><label class="opt"><input type="radio" name="q5" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q5" value="1" required=>редко</label><label class="opt"><input type="radio" name="q5" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">6.</span> Я застаю себя в ожидании, что люди позвонят, напишут мне</div><div class="opts"><label class="opt"><input type="radio" name="q6" value="3" required=>часто</label><label class="opt"><input type="radio" name="q6" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q6" value="1" required=>редко</label><label class="opt"><input type="radio" name="q6" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">7.</span> Нет никого, к кому бы я мог обратиться</div><div class="opts"><label class="opt"><input type="radio" name="q7" value="3" required=>часто</label><label class="opt"><input type="radio" name="q7" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q7" value="1" required=>редко</label><label class="opt"><input type="radio" name="q7" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">8.</span> Я сейчас больше ни с кем не близок</div><div class="opts"><label class="opt"><input type="radio" name="q8" value="3" required=>часто</label><label class="opt"><input type="radio" name="q8" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q8" value="1" required=>редко</label><label class="opt"><input type="radio" name="q8" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">9.</span> Те, кто меня окружает, не разделяют мои интересы и идеи</div><div class="opts"><label class="opt"><input type="radio" name="q9" value="3" required=>часто</label><label class="opt"><input type="radio" name="q9" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q9" value="1" required=>редко</label><label class="opt"><input type="radio" name="q9" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">10.</span> Я чувствую себя покинутым</div><div class="opts"><label class="opt"><input type="radio" name="q10" value="3" required=>часто</label><label class="opt"><input type="radio" name="q10" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q10" value="1" required=>редко</label><label class="opt"><input type="radio" name="q10" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">11.</span> Я не способен раскрепощаться и общаться с теми, кто меня окружает</div><div class="opts"><label class="opt"><input type="radio" name="q11" value="3" required=>часто</label><label class="opt"><input type="radio" name="q11" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q11" value="1" required=>редко</label><label class="opt"><input type="radio" name="q11" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">12.</span> Я чувствую себя совершенно одиноким</div><div class="opts"><label class="opt"><input type="radio" name="q12" value="3" required=>часто</label><label class="opt"><input type="radio" name="q12" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q12" value="1" required=>редко</label><label class="opt"><input type="radio" name="q12" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">13.</span> Мои социальные отношения и связи поверхностны</div><div class="opts"><label class="opt"><input type="radio" name="q13" value="3" required=>часто</label><label class="opt"><input type="radio" name="q13" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q13" value="1" required=>редко</label><label class="opt"><input type="radio" name="q13" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">14.</span> Мне не достает компании</div><div class="opts"><label class="opt"><input type="radio" name="q14" value="3" required=>часто</label><label class="opt"><input type="radio" name="q14" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q14" value="1" required=>редко</label><label class="opt"><input type="radio" name="q14" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">15.</span> В действительности никто как следует не знает меня</div><div class="opts"><label class="opt"><input type="radio" name="q15" value="3" required=>часто</label><label class="opt"><input type="radio" name="q15" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q15" value="1" required=>редко</label><label class="opt"><input type="radio" name="q15" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">16.</span> Я чувствую себя изолированным от других</div><div class="opts"><label class="opt"><input type="radio" name="q16" value="3" required=>часто</label><label class="opt"><input type="radio" name="q16" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q16" value="1" required=>редко</label><label class="opt"><input type="radio" name="q16" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">17.</span> Я несчастен, будучи таким отверженным</div><div class="opts"><label class="opt"><input type="radio" name="q17" value="3" required=>часто</label><label class="opt"><input type="radio" name="q17" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q17" value="1" required=>редко</label><label class="opt"><input type="radio" name="q17" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">18.</span> Мне трудно заводить друзей</div><div class="opts"><label class="opt"><input type="radio" name="q18" value="3" required=>часто</label><label class="opt"><input type="radio" name="q18" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q18" value="1" required=>редко</label><label class="opt"><input type="radio" name="q18" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">19.</span> Я чувствую себя исключенным из круга других</div><div class="opts"><label class="opt"><input type="radio" name="q19" value="3" required=>часто</label><label class="opt"><input type="radio" name="q19" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q19" value="1" required=>редко</label><label class="opt"><input type="radio" name="q19" value="0" required=>никогда</label></div></div>
+<div class="q"><div class="qtext"><span class="qnum">20.</span> Люди вокруг меня, но не со мной</div><div class="opts"><label class="opt"><input type="radio" name="q20" value="3" required=>часто</label><label class="opt"><input type="radio" name="q20" value="2" required=>иногда</label><label class="opt"><input type="radio" name="q20" value="1" required=>редко</label><label class="opt"><input type="radio" name="q20" value="0" required=>никогда</label></div></div>
+    </div>
+
+    <button type="submit" id="btn">Отправить ответы</button>
+    <div class="err" id="err">Не получилось отправить. Проверь интернет и попробуй ещё раз, либо нажми «Сохранить ответы в файл».</div>
+    <button type="button" id="save" style="background:#8a94a8;display:none">Сохранить ответы в файл</button>
+    <div class="note">Ответы анонимно записываются в таблицу ведущего опроса</div>
+  </form>
+
+  <div id="ok">
+    <h2>Спасибо! ✅</h2>
+    <p>Твои ответы сохранены.</p>
+  </div>
+</div>
+
+<script>
+// ====== НАСТРОЙКА: вставьте сюда адрес веб-приложения из Google Apps Script ======
+const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxnyHvH5pXzHZtQy1dWPcysWIOxxEIJfP-9wgGu5A5c6E17CEZSkySzSZ374HgQ_rLJ1w/exec";
+
+const form = document.getElementById('f');
+const btn = document.getElementById('btn');
+const err = document.getElementById('err');
+const saveBtn = document.getElementById('save');
+
+function collect(){
+  const answers = [];
+  for(let i=1;i<=20;i++){
+    const el = form.querySelector('input[name="q'+i+'"]:checked');
+    if(!el) return null;
+    answers.push(Number(el.value));
+  }
+  return {
+    time: new Date().toISOString(),
+    surname: document.getElementById('surname').value.trim(),
+    name: document.getElementById('name').value.trim(),
+    grade: document.getElementById('grade').value.trim(),
+    gender: form.querySelector('input[name="gender"]:checked').value,
+    answers: answers,
+    total: answers.reduce((a,b)=>a+b,0)
+  };
+}
+
+function downloadCSV(){
+  const d = collect();
+  const rows = [["Время","Фамилия","Имя","Класс","Пол",...Array.from({length:20},(_,i)=>"Q"+(i+1)),"Сумма"],[d.time,d.surname,d.name,d.grade,d.gender,...d.answers,d.total]];
+  const csv = "\uFEFF" + rows.map(r=>r.join(";")).join("\n");
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download = "otvety.csv"; a.click();
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = collect();
+  if(!d) return;
+  btn.disabled = true; btn.textContent = "Отправляем...";
+  err.style.display = 'none';
+  if(!ENDPOINT_URL || ENDPOINT_URL.includes("ВСТАВЬТЕ_СЮДА")){
+    downloadCSV();
+    form.style.display='none';
+    document.getElementById('ok').style.display='block';
+    return;
+  }
+  try{
+    await fetch(ENDPOINT_URL, {method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(d)});
+    form.style.display='none';
+    document.getElementById('ok').style.display='block';
+  }catch(ex){
+    btn.disabled = false; btn.textContent = "Отправить ответы";
+    err.style.display = 'block';
+    saveBtn.style.display = 'block';
+  }
+});
+
+saveBtn.addEventListener('click', downloadCSV);
+</script>
+</body>
+</html>
