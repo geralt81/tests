@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Психологические тесты</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container {
+    max-width: 640px;
+    width: 100%;
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+  .test-card {
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .test-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  }
+  .test-card h2 {
+    font-size: 18px;
+    color: #1a73e8;
+    margin-bottom: 8px;
+  }
+  .test-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+  }
+  .meta {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Психологические тесты</h1>
+    <p class="subtitle">Выбери методику и отвечай честно — правильных и неправильных ответов нет</p>
+
+    <a class="test-card" href="opros1.html">
+      <h2>Методика диагностики уровня субъективного ощущения одиночества Д. Рассела и М. Фергюсона</h2>
+      <p>20 утверждений об ощущении одиночества. Отвечай, как часто каждое из них относится к тебе.</p>
+      <div class="meta">20 вопросов · около 5 минут</div>
+    </a>
+
+    <a class="test-card" href="opros2.html">
+      <h2>Методика Г. Айзенка «Опросник психических состояний личности»</h2>
+      <p>24 вопроса о самочувствии и состояниях. На каждый нужно ответить «да» или «нет».</p>
+      <div class="meta">24 вопроса · около 5 минут</div>
+    </a>
+
+    <p class="subtitle" style="margin-top: 24px; font-size: 13px;">Ответы анонимно записываются в таблицу ведущего опроса</p>
+  </div>
+</body>
+</html>
